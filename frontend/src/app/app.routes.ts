@@ -13,8 +13,6 @@ import { Rinsertcomponent } from './components/reportecomponent/rinsertcomponent
 import { Usuariocomponent } from './components/usuariocomponent/usuariocomponent';
 import { Ulistcomponent } from './components/usuariocomponent/ulistcomponent/ulistcomponent';
 import { Uinsertcomponent } from './components/usuariocomponent/uinsertcomponent/uinsertcomponent';
-import { Landingcomponent } from './components/landingcomponent/landingcomponent';
-import { Notificacionescomponent } from './components/notificacionescomponent/notificacionescomponent';
 import { Busquedacomponent } from './components/busquedacomponent/busquedacomponent';
 import { Landingcomponent } from './components/landingcomponent/landingcomponent';
 import { authGuard,adminGuard } from './guards/authguard';

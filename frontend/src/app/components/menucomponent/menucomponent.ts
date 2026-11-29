@@ -10,9 +10,6 @@ import {NotificacionDetalleDTO} from '../../models/NotificacionDTO';
 import {Notificacionservice} from '../../services/notificacionservice';
 import { Pushservice } from '../../services/pushservice';
 import { Loginservice } from '../../services/loginservice';
-import { Notificacionservice } from '../../services/notificacionservice';
-import { Pushservice } from '../../services/pushservice';
-import { NotificacionDetalleDTO } from '../../models/NotificacionDTO';
 
 @Component({
   selector: 'app-menucomponent',
