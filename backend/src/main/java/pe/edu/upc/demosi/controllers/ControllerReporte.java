@@ -1,5 +1,6 @@
 package pe.edu.upc.demosi.controllers;
 
+import pe.edu.upc.demosi.dtos.EvolucionReporteDTO;
 import jakarta.validation.Valid;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.ResponseEntity;
@@ -291,4 +292,11 @@ public class ControllerReporte {
                 .body(responseDTO);
     }
 
+    // HUF24: gráfico de líneas - evolución temporal de reportes
+    // GET /api/Reportes/evolucion?agrupacion=DIA  (o MES)
+    @GetMapping("/evolucion")
+    public ResponseEntity<List<EvolucionReporteDTO>> evolucionReportes(
+            @RequestParam(defaultValue = "DIA") String agrupacion) {
+        return ResponseEntity.ok(rS.evolucionReportes(agrupacion));
+    }
 }

@@ -1,4 +1,6 @@
 package pe.edu.upc.demosi.servicesimplements;
+import java.util.ArrayList;
+import pe.edu.upc.demosi.dtos.DistribucionSimilitudDTO;
 import org.springframework.stereotype.Service;
 import pe.edu.upc.demosi.dtos.SumaSimilitudEstadoDTO;
 import pe.edu.upc.demosi.entities.Categoria;
@@ -51,5 +53,26 @@ public class CoincidenciaServicesImplement implements ICoincidenciaService {
     @Override
     public List<SumaSimilitudEstadoDTO> obtenerSumaSimilitudPorEstado() {
         return cR.obtenerSumaSimilitudPorEstado();
+    }
+
+    // HUF25: distribución de similitud (siempre devuelve los 5 rangos, aunque tengan 0)
+    @Override
+    public List<DistribucionSimilitudDTO> distribucionSimilitud() {
+        String[] rangos = {"0-19 %", "20-39 %", "40-59 %", "60-79 %", "80-100 %"};
+        List<Object[]> lista = cR.distribucionSimilitud();
+        List<DistribucionSimilitudDTO> listaDTO = new ArrayList<>();
+
+        for (String rango : rangos) {
+            DistribucionSimilitudDTO dto = new DistribucionSimilitudDTO();
+            dto.setRango(rango);
+            dto.setCantidad(0);
+            for (Object[] columna : lista) {
+                if (rango.equals(columna[0].toString())) {
+                    dto.setCantidad(Integer.parseInt(columna[1].toString()));
+                }
+            }
+            listaDTO.add(dto);
+        }
+        return listaDTO;
     }
 }

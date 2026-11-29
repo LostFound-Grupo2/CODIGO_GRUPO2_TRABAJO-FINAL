@@ -1,5 +1,6 @@
 package pe.edu.upc.demosi.controllers;
 
+import pe.edu.upc.demosi.dtos.DistribucionSimilitudDTO;
 import jakarta.validation.Valid;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.ResponseEntity;
@@ -126,5 +127,12 @@ public class ControllerCoincidencia {
     @GetMapping("/suma-similitud-estado")
     public ResponseEntity<List<SumaSimilitudEstadoDTO>> obtenerSumaSimilitudPorEstado() {
         return ResponseEntity.ok(cR.obtenerSumaSimilitudPorEstado());
+    }
+
+    // HUF25: gráfico de distribución de similitud de coincidencias
+    // GET /api/Coincidencias/distribucion-similitud
+    @GetMapping("/distribucion-similitud")
+    public ResponseEntity<List<DistribucionSimilitudDTO>> distribucionSimilitud() {
+        return ResponseEntity.ok(cR.distribucionSimilitud());
     }
 }

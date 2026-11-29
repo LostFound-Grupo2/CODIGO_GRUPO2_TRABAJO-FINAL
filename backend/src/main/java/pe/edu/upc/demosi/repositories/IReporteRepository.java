@@ -30,4 +30,26 @@ public interface IReporteRepository extends JpaRepository<Reporte, Long> {
     // Filtra los reportes creados por el usuario autenticado (ajusta "idUsuario")
     @Query("SELECT DISTINCT r.objeto FROM Reporte r WHERE r.usuario.idUsuario = :idUsuario ORDER BY r.objeto.idObjeto DESC")
     List<Objeto> findObjetosByUsuarioId(@Param("idUsuario") Long idUsuario);
+
+    // HUF24: evolución temporal de reportes por DÍA (SQL nativo)
+    @Query(value = "SELECT TO_CHAR(r.fecha_evento_reporte, 'YYYY-MM-DD') AS periodo, " +
+            "SUM(CASE WHEN UPPER(r.tipo_reporte) = 'PERDIDO' THEN 1 ELSE 0 END) AS perdidos, " +
+            "SUM(CASE WHEN UPPER(r.tipo_reporte) = 'ENCONTRADO' THEN 1 ELSE 0 END) AS encontrados, " +
+            "COUNT(r.id_reporte) AS total " +
+            "FROM reporte r " +
+            "WHERE r.activo = true " +
+            "GROUP BY TO_CHAR(r.fecha_evento_reporte, 'YYYY-MM-DD') " +
+            "ORDER BY periodo ASC", nativeQuery = true)
+    List<Object[]> evolucionReportesPorDia();
+
+    // HUF24: evolución temporal de reportes por MES (SQL nativo)
+    @Query(value = "SELECT TO_CHAR(r.fecha_evento_reporte, 'YYYY-MM') AS periodo, " +
+            "SUM(CASE WHEN UPPER(r.tipo_reporte) = 'PERDIDO' THEN 1 ELSE 0 END) AS perdidos, " +
+            "SUM(CASE WHEN UPPER(r.tipo_reporte) = 'ENCONTRADO' THEN 1 ELSE 0 END) AS encontrados, " +
+            "COUNT(r.id_reporte) AS total " +
+            "FROM reporte r " +
+            "WHERE r.activo = true " +
+            "GROUP BY TO_CHAR(r.fecha_evento_reporte, 'YYYY-MM') " +
+            "ORDER BY periodo ASC", nativeQuery = true)
+    List<Object[]> evolucionReportesPorMes();
 }
