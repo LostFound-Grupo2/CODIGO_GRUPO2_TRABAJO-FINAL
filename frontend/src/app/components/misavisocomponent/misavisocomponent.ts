@@ -14,14 +14,13 @@ import { ObjetoDTO } from '../../models/ObjetoDTO';
 import { Fotodialogcomponent } from '../fotodialogcomponent/fotodialogcomponent';
 
 @Component({
-  selector: 'app-notificacionescomponent',
+  selector: 'app-misavisocomponent',
   imports: [Menucomponent, RouterLink, DatePipe, MatCardModule, MatButtonModule, MatIconModule, MatProgressBarModule],
-  templateUrl: './notificacionescomponent.html',
-  styleUrl: './notificacionescomponent.css',
+  templateUrl: './misavisocomponent.html',
+  styleUrl: './misavisocomponent.css',
 })
-export class Notificacionescomponent implements OnInit {
-
-  lista = signal<NotificacionDetalleDTO[]>([])
+export class Misavisocomponent implements OnInit{
+   lista = signal<NotificacionDetalleDTO[]>([])
   cargando = signal(true)
   error = signal('')
 

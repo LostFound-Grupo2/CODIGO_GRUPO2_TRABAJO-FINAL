@@ -43,6 +43,11 @@ export class Menucomponent implements OnInit {
   cerrarSesion() {
     this.pS.desactivar()
     this.lS.logout()
-    this.router.navigate(['/login'])
+    this.router.navigate(['/'])
   }
+  
+  logout() {
+  localStorage.removeItem('token'); // o las claves de sesión que uses
+  this.router.navigate(['/']);
+}
 }

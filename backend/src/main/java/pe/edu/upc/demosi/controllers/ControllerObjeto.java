@@ -83,9 +83,6 @@ public class ControllerObjeto {
         Objeto objeto = modelMapper.map(dto, Objeto.class);
         objeto.setCategoria(categoria);
 
-        // HUF19: si viene foto, la IA genera su descripción
-        objeto.setDescripcionIaObjeto(iaS.describirImagen(dto.getFotoObjeto()));
-
         // 3. Guardamos en la base de datos
         oS.insert(objeto);
 
@@ -111,7 +108,10 @@ public class ControllerObjeto {
                 .orElseThrow(() ->
                         new ResourceNotFoundException("No existe el objeto con el id: " + id));
         objeto.setFotoObjeto(dto.getFotoObjeto());
-        objeto.setDescripcionIaObjeto(iaS.describirImagen(dto.getFotoObjeto()));
+        String foto = dto.getFotoObjeto();
+        boolean sinFoto = foto == null || foto.isBlank();
+
+        objeto.setFotoObjeto(sinFoto ? "" : foto);
         oS.insert(objeto); // save() actualiza porque ya tiene id
         // La nueva descripción IA puede generar coincidencias nuevas
         try {

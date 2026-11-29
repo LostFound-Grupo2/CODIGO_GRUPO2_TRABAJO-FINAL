@@ -23,6 +23,7 @@ import { Cinsertcomponent } from './components/coincidenciacomponent/cinsertcomp
 import { Notificacioncomponent } from './components/notificacioncomponent/notificacioncomponent';
 import { Nlistcomponent } from './components/notificacioncomponent/nlistcomponent/nlistcomponent';
 import { Ninsertcomponent } from './components/notificacioncomponent/ninsertcomponent/ninsertcomponent';
+import {Misavisocomponent} from './components/misavisocomponent/misavisocomponent';
 export const routes: Routes = [
     {
         path: 'login',
@@ -34,7 +35,7 @@ export const routes: Routes = [
         pathMatch: 'full'
     },
     {
-        path: '',
+        path: 'home',
         component: Homecomponent,
         canActivate: [authGuard]
     },
@@ -103,6 +104,11 @@ export const routes: Routes = [
             { path: 'listar', component: Nlistcomponent },
             { path: 'insertar', component: Ninsertcomponent },
         ]
+    },
+     {
+        path: 'mis-avisos',
+        component: Misavisocomponent,
+        canActivate: [authGuard],
     },
     {
         path: '**',

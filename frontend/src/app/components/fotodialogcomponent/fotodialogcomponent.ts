@@ -44,4 +44,18 @@ export class Fotodialogcomponent {
       },
     })
   }
+  quitarFoto(){
+    if (this.guardando() || !this.data.objeto?.fotoObjeto) return
+    this.guardando.set(true)
+    this.oS.updateFoto(this.data.objeto.idObjeto, { fotoObjeto: '', descripcionIaObjeto: '' }).subscribe({
+      next: (actualizado) => {
+        this.snack.open('Foto eliminada', 'OK', { duration: 2500 })
+        this.ref.close(actualizado ?? { ...this.data.objeto, fotoObjeto: '' })
+      },
+      error: () => {
+        this.guardando.set(false)
+        this.snack.open('No se pudo quitar la foto', 'OK', { duration: 3500 })
+      },
+    })
+  }
 }

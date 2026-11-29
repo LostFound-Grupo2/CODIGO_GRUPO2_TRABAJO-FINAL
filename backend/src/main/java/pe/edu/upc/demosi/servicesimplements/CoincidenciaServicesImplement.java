@@ -1,5 +1,6 @@
 package pe.edu.upc.demosi.servicesimplements;
 import org.springframework.stereotype.Service;
+import pe.edu.upc.demosi.dtos.SumaSimilitudEstadoDTO;
 import pe.edu.upc.demosi.entities.Categoria;
 import pe.edu.upc.demosi.entities.Coincidencia;
 import pe.edu.upc.demosi.exceptions.ResourceNotFoundException;
@@ -45,5 +46,10 @@ public class CoincidenciaServicesImplement implements ICoincidenciaService {
     @Override
     public void update(Coincidencia coincidencia) {
         cR.save(coincidencia);
+    }
+
+    @Override
+    public List<SumaSimilitudEstadoDTO> obtenerSumaSimilitudPorEstado() {
+        return cR.obtenerSumaSimilitudPorEstado();
     }
 }

@@ -13,7 +13,7 @@
 <a href="#para-quien" (click)="ir($event, 'para-quien')" style="color: #dbe7f0; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 12px">Para quién</a>
 @if (logueado) {
 <a routerLink="/notificaciones" class="campana-landing" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 11px 14px">Notificaciones</a>
-<a routerLink="/inicio" style="color: #12324a; background: #f2a900; text-decoration: none; font-size: 15px; font-weight: 700; padding: 11px 18px; border-radius: 999px">Ir a mi panel</a>
+<a routerLink="/home" style="color: #12324a; background: #f2a900; text-decoration: none; font-size: 15px; font-weight: 700; padding: 11px 18px; border-radius: 999px">Ir a mi panel</a>
 } @else {
 <a routerLink="/login" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 11px 18px; border: 1.5px solid #5d7d94; border-radius: 999px">Iniciar sesión</a>
 }
@@ -169,8 +169,12 @@
 <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #2b3a44">Regístralo en menos de un minuto y deja que el sistema busque la coincidencia por ti.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="#inicio" (click)="ir($event, 'inicio')" style="background: #12324a; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 16px; padding: 15px 26px; border-radius: 999px">Reportar un objeto</a>
-<a href="#inicio" (click)="ir($event, 'inicio')" style="background: #ffffff; color: #12324a; text-decoration: none; font-weight: 700; font-size: 16px; padding: 15px 26px; border-radius: 999px">Iniciar sesión</a>
+  <a routerLink="/reportes/insertar" style="background: #12324a; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 16px; padding: 15px 26px; border-radius: 999px">Reportar un objeto</a>
+  @if (logueado) {
+    <a routerLink="/home" style="background: #ffffff; color: #12324a; text-decoration: none; font-weight: 700; font-size: 16px; padding: 15px 26px; border-radius: 999px">Ir a mi panel</a>
+  } @else {
+    <a routerLink="/login" style="background: #ffffff; color: #12324a; text-decoration: none; font-weight: 700; font-size: 16px; padding: 15px 26px; border-radius: 999px">Iniciar sesión</a>
+  }
 </div>
 </div>
 </section>

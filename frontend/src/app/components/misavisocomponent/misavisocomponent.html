@@ -2,7 +2,7 @@
 
 <div class="page">
     <div class="page-header">
-        <h2><mat-icon>notifications</mat-icon> Mis notificaciones</h2>
+        <h2><mat-icon>notifications_active</mat-icon> Avisos de coincidencias alta</h2>
         @if (hayNoLeidas()) {
             <button matButton="outlined" (click)="marcarTodas()"><mat-icon>done_all</mat-icon> Marcar todas como leídas</button>
         }
@@ -10,7 +10,7 @@
 
     <!-- Guía: cómo funcionan las notificaciones -->
     <mat-card class="guia">
-        <h3>¿Cómo funcionan las notificaciones?</h3>
+        <h3>¿Cómo funcionan los avisos de coincidencias alta?</h3>
         <ol>
             <li><strong>Reporta lo que perdiste:</strong> registra un reporte <em>PERDIDO</em> con la descripción de tu objeto (color, marca, detalles).</li>
             <li><strong>El sistema compara:</strong> cada vez que seguridad registra un objeto <em>ENCONTRADO</em>, la IA compara su descripción (y la que generó de su foto) con tu reporte.</li>
