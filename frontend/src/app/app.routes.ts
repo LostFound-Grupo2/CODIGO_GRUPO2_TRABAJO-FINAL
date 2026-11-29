@@ -14,6 +14,7 @@ import { Usuariocomponent } from './components/usuariocomponent/usuariocomponent
 import { Ulistcomponent } from './components/usuariocomponent/ulistcomponent/ulistcomponent';
 import { Uinsertcomponent } from './components/usuariocomponent/uinsertcomponent/uinsertcomponent';
 import { Busquedacomponent } from './components/busquedacomponent/busquedacomponent';
+import { Landingcomponent } from './components/landingcomponent/landingcomponent';
 import { authGuard,adminGuard } from './guards/authguard';
 import { Infocomponent } from './components/usuariocomponent/infocomponent/infocomponent';
 import { Coincidenciacomponent } from './components/coincidenciacomponent/coincidenciacomponent';
@@ -22,13 +23,19 @@ import { Cinsertcomponent } from './components/coincidenciacomponent/cinsertcomp
 import { Notificacioncomponent } from './components/notificacioncomponent/notificacioncomponent';
 import { Nlistcomponent } from './components/notificacioncomponent/nlistcomponent/nlistcomponent';
 import { Ninsertcomponent } from './components/notificacioncomponent/ninsertcomponent/ninsertcomponent';
+import {Misavisocomponent} from './components/misavisocomponent/misavisocomponent';
 export const routes: Routes = [
     {
         path: 'login',
         component: Logincomponent
     },
+     {
+        path: '', // Landing pública
+        component: Landingcomponent,
+        pathMatch: 'full'
+    },
     {
-        path: '',
+        path: 'home',
         component: Homecomponent,
         canActivate: [authGuard]
     },
@@ -39,6 +46,8 @@ export const routes: Routes = [
         children: [
             { path: '', redirectTo: 'listar', pathMatch: 'full' },
             { path: 'listar', component: Catlistcomponent },
+            { path:'insertar',component:Catinsertcomponent},
+            { path: 'editar/:id', component: Catinsertcomponent, canActivate: [adminGuard] },
         ]
     },
     {
@@ -96,6 +105,11 @@ export const routes: Routes = [
             { path: 'listar', component: Nlistcomponent },
             { path: 'insertar', component: Ninsertcomponent },
         ]
+    },
+     {
+        path: 'mis-avisos',
+        component: Misavisocomponent,
+        canActivate: [authGuard],
     },
     {
         path: '**',
