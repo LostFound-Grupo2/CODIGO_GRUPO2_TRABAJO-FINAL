@@ -1,6 +1,7 @@
 package pe.edu.upc.demosi.servicesinterfaces;
 
 import pe.edu.upc.demosi.dtos.TotalDTO;
+import pe.edu.upc.demosi.entities.Objeto;
 import pe.edu.upc.demosi.entities.Reporte;
 
 import java.util.List;
@@ -17,5 +18,5 @@ public interface IReporteService {
     public List<Reporte> listActivos();
     List<TotalDTO> getTotalByCategory();
     // En IReporteRepository
-    List<Reporte> listarCorreo(String correo);
+    List<Objeto> listarObjetosPorUsuario(Long idUsuario);
 }

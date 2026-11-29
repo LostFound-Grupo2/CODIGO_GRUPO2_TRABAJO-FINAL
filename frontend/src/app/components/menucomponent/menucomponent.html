@@ -12,11 +12,14 @@
     </mat-menu>
     }
 
-     @if (lS.esAdmin() ||lS.esAdminOStaff()){
+     @if (lS.esAdmin() ||lS.esAdminOStaff()|| lS.esUsuario()){
         <button matButton [matMenuTriggerFor]="menuObjeto">Objetos</button>
-    <mat-menu #menuObjeto="matMenu">
+        <mat-menu #menuObjeto="matMenu">
         <button mat-menu-item routerLink="/objetos/listar"><mat-icon>list</mat-icon>Listar</button>
-        <button mat-menu-item routerLink="/objetos/insertar"><mat-icon>add</mat-icon>Registrar</button>
+        <!-- CAMBIO: Registrar solo visible para Admin / Staff -->
+        @if (lS.esAdmin() || lS.esAdminOStaff()) {
+            <button mat-menu-item routerLink="/objetos/insertar"><mat-icon>add</mat-icon>Registrar</button>
+        }
     </mat-menu>
      }
 
@@ -44,11 +47,11 @@
             <button mat-menu-item routerLink="/coincidencias/insertar"><mat-icon>add</mat-icon>Registrar</button>
         </mat-menu>
     }
-    @if (lS.esAdmin()){
+    @if (lS.esAdmin()|| lS.esAdminOStaff() || lS.esUsuario()){
     <button matButton [matMenuTriggerFor]="menuNotificacion">Notificaciones</button>
     <mat-menu #menuNotificacion="matMenu">
         <button mat-menu-item routerLink="/notificaciones/listar"><mat-icon>list</mat-icon>Listar</button>
-        @if (lS.esAdminOStaff()) {
+        @if (lS.esAdminOStaff()|| lS.esAdminOStaff()) {
             <button mat-menu-item routerLink="/notificaciones/insertar"><mat-icon>add</mat-icon>Registrar</button>
         }
     </mat-menu>

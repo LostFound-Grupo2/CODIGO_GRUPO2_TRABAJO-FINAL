@@ -217,4 +217,78 @@ public class ControllerReporte {
 
         return ResponseEntity.ok(responseDTO);
     }
+    // 1. MÉTODO PARA LISTAR (Filtra por idUsuario si es ROLE_USUARIO)
+    @GetMapping("/listar-id-usuario")
+    public ResponseEntity<List<ReporteDTCList>> listar(Authentication authentication) {
+        List<Reporte> reportes;
+
+        if (esPersonalOperativo(authentication)) {
+            reportes = rS.list();
+        } else {
+            Long idUsuario = obtenerUsuarioAutenticado(authentication).getIdUsuario();
+            reportes = rS.listarPorUsuario(idUsuario);
+        }
+
+        List<ReporteDTCList> lista = reportes.stream()
+                .map(reporte -> modelMapper.map(reporte, ReporteDTCList.class))
+                .toList();
+
+        return ResponseEntity.ok(lista);
+    }
+
+    // 2. MÉTODO PARA CREAR (Usa el idUsuario del JWT si no es personal operativo)
+    @PostMapping("/registrar-id-usuario")
+    public ResponseEntity<ReporteDTCinsert> registrar(
+            @Valid @RequestBody ReporteDTCinsert dto,
+            Authentication authentication) {
+
+        // 1. Si es personal operativo y mandó idUsuario, lo usa; si no, toma el usuario del JWT
+        Usuario usuario = (esPersonalOperativo(authentication) && dto.getIdUsuario() != null)
+                ? uS.listId(dto.getIdUsuario())
+                .orElseThrow(() -> new ResourceNotFoundException("No existe el usuario con id: " + dto.getIdUsuario()))
+                : obtenerUsuarioAutenticado(authentication);
+
+        Objeto objeto = oS.listId(dto.getIdObjeto())
+                .orElseThrow(() -> new ResourceNotFoundException("No existe el objeto con id: " + dto.getIdObjeto()));
+
+        EstadoReporte estado = eR.listId(dto.getIdEstadoReporte())
+                .orElseThrow(() -> new ResourceNotFoundException("No existe el estado de reporte con id: " + dto.getIdEstadoReporte()));
+
+        // 2. Mapeamos y asignamos las 3 entidades validadas
+        Reporte repS = modelMapper.map(dto, Reporte.class);
+        repS.setUsuario(usuario);
+        repS.setObjeto(objeto);
+        repS.setEstadoReporte(estado);
+
+        repS.setFechaCreacion(LocalDateTime.now());
+        repS.setFechaActualizacionR(LocalDateTime.now());
+
+        // 3. Guardamos
+        rS.insert(repS);
+
+        // Notificaciones: compara con los reportes del tipo contrario y avisa si hay >= 80 %
+        try {
+            caS.procesarReporte(repS);
+        } catch (Exception e) {
+            // Si falla la comparación, el reporte igual queda registrado
+        }
+
+        // 4. Mapeamos a la respuesta y le inyectamos los IDs
+        ReporteDTCinsert responseDTO = modelMapper.map(repS, ReporteDTCinsert.class);
+        responseDTO.setIdUsuario(usuario.getIdUsuario());
+        responseDTO.setIdObjeto(objeto.getIdObjeto());
+        responseDTO.setIdEstadoReporte(estado.getIdEstadoReporte());
+
+        // 5. Devolvemos el 201 Created
+        URI location = ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(repS.getIdReporte())
+                .toUri();
+
+        return ResponseEntity
+                .created(location)
+                .body(responseDTO);
+    }
+
 }

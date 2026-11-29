@@ -15,7 +15,7 @@
             <p>Tipos de objetos: electrónicos, documentos, ropa...</p>
         </a>
         }
-        @if (lS.esAdminOStaff()){
+        @if (lS.esAdminOStaff()&& lS.esUsuario()){
         <a mat-card class="acceso" routerLink="/objetos/listar">
             <mat-icon>inventory_2</mat-icon>
             <h3>Objetos</h3>

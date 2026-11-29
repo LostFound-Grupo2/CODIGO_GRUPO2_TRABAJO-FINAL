@@ -2,7 +2,9 @@ package pe.edu.upc.demosi.repositories;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+import pe.edu.upc.demosi.entities.Objeto;
 import pe.edu.upc.demosi.entities.Reporte;
 
 import java.util.List;
@@ -11,8 +13,11 @@ import java.util.List;
 public interface IReporteRepository extends JpaRepository<Reporte, Long> {
     @Query("SELECT r FROM Reporte r WHERE r.activo = true")// HU50: Ejecutar consulta JPQL findReportesActivos()
     List<Reporte> findReportesActivos();
+
     List<Reporte> findByUsuario_IdUsuario(Long idUsuario);
+
     List<Reporte> findByEstadoReporte_IdEstadoReporte(Long idEstadoReporte);
+
     // 1. Total por categoría (para TotalDTO)
     @Query(value = "SELECT c.nombre_categoria, COUNT(r.id_reporte) " +
             "FROM categoria c " +
@@ -21,6 +26,8 @@ public interface IReporteRepository extends JpaRepository<Reporte, Long> {
             "WHERE r.activo = true " +
             "GROUP BY c.nombre_categoria", nativeQuery = true)
     List<Object[]> getTotalByCategory();
+
     // Filtra los reportes creados por el usuario autenticado (ajusta "idUsuario")
-    List<Reporte> findByUsuariolistarCorreoOrderByFechaReporteDesc(String correo);
+    @Query("SELECT DISTINCT r.objeto FROM Reporte r WHERE r.usuario.idUsuario = :idUsuario ORDER BY r.objeto.idObjeto DESC")
+    List<Objeto> findObjetosByUsuarioId(@Param("idUsuario") Long idUsuario);
 }

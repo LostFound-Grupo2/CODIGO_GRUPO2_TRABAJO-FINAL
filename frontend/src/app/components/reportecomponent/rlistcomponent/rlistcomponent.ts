@@ -44,7 +44,7 @@ export class Rlistcomponent implements OnInit {
         this.usuarios.set(new Map(data.map(u => [u.idUsuario, `${u.nombre} ${u.apellido}`]))))
     }
   }
-
+  
   obtenerReportes() {
     this.rS.getReportes().subscribe({
       next: data => {
@@ -54,6 +54,17 @@ export class Rlistcomponent implements OnInit {
         this.snack.open('Ocurrió un error al listar los reportes', 'OK', { duration: 3000 })
       },
     })
+  }
+
+  obtennerReportesUsuario(){
+    const peticion$ = this.lS.esUsuario()
+    ? this.rS.listPorusuario()
+    : this.rS.getReportes();
+
+  peticion$.subscribe({
+    next: (data) => (this.dataSource.data = data),
+    error: () => this.snack.open('Ocurrió un error al listar los reportes', 'OK', { duration: 3000 }),
+  });
   }
 
   eliminarReporte(r: ReporteDTO) {

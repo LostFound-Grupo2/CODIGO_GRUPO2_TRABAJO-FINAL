@@ -15,6 +15,4 @@ public interface IObjetoService {
     public Optional<Objeto> listId(Long id);
     List<Objeto> listarActivos();
     List<ObjetoCategoriaDTCList> listarConCategoria();
-    // En IObjetoRepository (si Objeto guarda quién lo registró)
-    List<Objeto> listarCorreo(String correo);
 }

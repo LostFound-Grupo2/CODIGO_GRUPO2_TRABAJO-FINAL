@@ -22,6 +22,5 @@ public interface IObjetoRepository extends JpaRepository<Objeto, Long> {
             "INNER JOIN categoria c ON o.id_categoria = c.id_categoria", nativeQuery = true)
     List<Object[]> listarConCategoriaNative();
 
-    // Nuevo: objetos registrados por un usuario específico
-    List<Objeto> findByUsuariolistarcorreoOrderByIdObjetoDesc(String correo);
+
 }

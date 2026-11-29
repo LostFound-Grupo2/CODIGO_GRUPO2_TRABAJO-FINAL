@@ -76,8 +76,4 @@ public class ObjetoServicesImplement implements IObjetoService {
         return oR.findByCategoria_IdCategoria(idCategoria);
     }
 
-    @Override
-    public List<Objeto> listarCorreo(String correo) {
-        return oR.findByUsuariolistarcorreoOrderByIdObjetoDesc(correo);
-    }
 }
