@@ -92,4 +92,9 @@ public class UsuarioServicesImplement implements IUsuarioService, UserDetailsSer
     public void update(Usuario usuario) {
         uR.save(usuario);
     }
+
+    @Override
+    public Optional<Usuario> buscarPorCorreo(String correo) {
+        return uR.findByCorreo(correo);
+    }
 }

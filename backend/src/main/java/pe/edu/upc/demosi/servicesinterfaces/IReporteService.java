@@ -16,4 +16,6 @@ public interface IReporteService {
     List<Reporte> listarPorEstado(long idEstadoReporte);
     public List<Reporte> listActivos();
     List<TotalDTO> getTotalByCategory();
+    // En IReporteRepository
+    List<Reporte> listarCorreo(String correo);
 }

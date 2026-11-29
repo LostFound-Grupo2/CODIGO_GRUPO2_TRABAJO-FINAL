@@ -73,6 +73,10 @@ export class Loginservice {
     return this.tieneRol('ROLE_ADMIN', 'ROLE_STAFF');
   }
 
+   esUsuario(): boolean {
+    return this.tieneRol('ROLE_USUARIO');
+  }
+
   private leerPayload(token: string): any {
     try {
       const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');

@@ -21,4 +21,6 @@ public interface IReporteRepository extends JpaRepository<Reporte, Long> {
             "WHERE r.activo = true " +
             "GROUP BY c.nombre_categoria", nativeQuery = true)
     List<Object[]> getTotalByCategory();
+    // Filtra los reportes creados por el usuario autenticado (ajusta "idUsuario")
+    List<Reporte> findByUsuariolistarCorreoOrderByFechaReporteDesc(String correo);
 }

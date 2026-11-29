@@ -4,24 +4,29 @@
     </button>
     <span class="marca">Lost &amp; Found IA</span>
 
+    @if (lS.esAdmin()) {
     <button matButton [matMenuTriggerFor]="menuCategoria">Categorías</button>
     <mat-menu #menuCategoria="matMenu">
         <button mat-menu-item routerLink="/categorias/listar"><mat-icon>list</mat-icon>Listar</button>
         <button mat-menu-item routerLink="/categorias/insertar"><mat-icon>add</mat-icon>Registrar</button>
     </mat-menu>
+    }
 
-    <button matButton [matMenuTriggerFor]="menuObjeto">Objetos</button>
+     @if (lS.esAdmin() ||lS.esAdminOStaff()){
+        <button matButton [matMenuTriggerFor]="menuObjeto">Objetos</button>
     <mat-menu #menuObjeto="matMenu">
         <button mat-menu-item routerLink="/objetos/listar"><mat-icon>list</mat-icon>Listar</button>
         <button mat-menu-item routerLink="/objetos/insertar"><mat-icon>add</mat-icon>Registrar</button>
     </mat-menu>
+     }
 
+    @if (lS.esAdminOStaff()|| lS.esUsuario()){
     <button matButton [matMenuTriggerFor]="menuReporte">Reportes</button>
     <mat-menu #menuReporte="matMenu">
         <button mat-menu-item routerLink="/reportes/listar"><mat-icon>list</mat-icon>Listar</button>
         <button mat-menu-item routerLink="/reportes/insertar"><mat-icon>add</mat-icon>Registrar</button>
     </mat-menu>
-
+    }
     <button matButton routerLink="/buscar"><mat-icon>travel_explore</mat-icon> Buscar objeto</button>
 
     @if (lS.esAdmin()) {
@@ -31,14 +36,15 @@
             <button mat-menu-item routerLink="/usuarios/insertar"><mat-icon>add</mat-icon>Registrar</button>
             <button mat-menu-item routerLink="/usuarios/informacion"><mat-icon>bar_chart</mat-icon>Información</button>
         </mat-menu>
-
+    }
+    @if (lS.esAdminOStaff()||lS.esAdmin()){
         <button matButton [matMenuTriggerFor]="menuCoincidencia">Coincidencias</button>
         <mat-menu #menuCoincidencia="matMenu">
             <button mat-menu-item routerLink="/coincidencias/listar"><mat-icon>list</mat-icon>Listar</button>
             <button mat-menu-item routerLink="/coincidencias/insertar"><mat-icon>add</mat-icon>Registrar</button>
         </mat-menu>
     }
-
+    @if (lS.esAdmin()){
     <button matButton [matMenuTriggerFor]="menuNotificacion">Notificaciones</button>
     <mat-menu #menuNotificacion="matMenu">
         <button mat-menu-item routerLink="/notificaciones/listar"><mat-icon>list</mat-icon>Listar</button>
@@ -46,6 +52,7 @@
             <button mat-menu-item routerLink="/notificaciones/insertar"><mat-icon>add</mat-icon>Registrar</button>
         }
     </mat-menu>
+    }
 
     <span class="espacio"></span>
 

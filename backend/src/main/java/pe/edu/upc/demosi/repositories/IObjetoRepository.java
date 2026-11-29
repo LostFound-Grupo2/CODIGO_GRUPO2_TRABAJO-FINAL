@@ -10,6 +10,7 @@ import java.util.List;
 @Repository
 public interface IObjetoRepository extends JpaRepository<Objeto, Long> {
     List<Objeto> findByCategoria_IdCategoria(Long idCategoria);
+
     // HU48: objetos activos (JPQL)
     @Query("SELECT o FROM Objeto o WHERE o.activoObjeto = true")
     List<Objeto> listarActivos();
@@ -20,4 +21,7 @@ public interface IObjetoRepository extends JpaRepository<Objeto, Long> {
             "FROM objeto o " +
             "INNER JOIN categoria c ON o.id_categoria = c.id_categoria", nativeQuery = true)
     List<Object[]> listarConCategoriaNative();
+
+    // Nuevo: objetos registrados por un usuario específico
+    List<Objeto> findByUsuariolistarcorreoOrderByIdObjetoDesc(String correo);
 }

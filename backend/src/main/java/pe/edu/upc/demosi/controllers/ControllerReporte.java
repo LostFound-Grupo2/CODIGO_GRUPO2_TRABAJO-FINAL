@@ -3,6 +3,7 @@ package pe.edu.upc.demosi.controllers;
 import jakarta.validation.Valid;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import pe.edu.upc.demosi.dtos.ReporteDTCList;
@@ -43,7 +44,17 @@ public class ControllerReporte {
         this.oS = oS;
         this.modelMapper = modelMapper;
     }
+    private Usuario obtenerUsuarioAutenticado(Authentication authentication) {
+        String correo = authentication.getName();
+        return uS.buscarPorCorreo(correo)
+                .orElseThrow(() -> new ResourceNotFoundException("No existe el usuario: " + correo));
+    }
 
+    private boolean esPersonalOperativo(Authentication authentication) {
+        return authentication.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN")
+                        || a.getAuthority().equals("ROLE_STAFF"));
+    }
     // 1. MÉTODO PARA LISTAR (Usa el DTCList)
     @GetMapping
     public ResponseEntity<List<ReporteDTCList>> listar() {

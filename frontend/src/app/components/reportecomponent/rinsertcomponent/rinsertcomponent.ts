@@ -55,7 +55,10 @@ export class Rinsertcomponent implements OnInit {
   ngOnInit(): void {
     this.oS.getObjetos().subscribe(data => this.objetos.set(data.filter(o => o.activoObjeto)))
     this.eS.getEstados().subscribe(data => this.estados.set(data))
+    this.form.get('idUsuario')?.setValidators(Validators.required)
+    this.form.get('idUsuario')?.updateValueAndValidity()
     if (this.lS.esAdmin()) {
+      
       this.uS.getUsuarios().subscribe(data => this.usuarios.set(data.filter(u => u.activo)))
     }
   }

@@ -8,11 +8,14 @@
     </div>
 
     <div class="accesos">
+        @if (lS.esAdmin()) {
         <a mat-card class="acceso" routerLink="/categorias/listar">
             <mat-icon>category</mat-icon>
             <h3>Categorías</h3>
             <p>Tipos de objetos: electrónicos, documentos, ropa...</p>
         </a>
+        }
+        @if (lS.esAdminOStaff()){
         <a mat-card class="acceso" routerLink="/objetos/listar">
             <mat-icon>inventory_2</mat-icon>
             <h3>Objetos</h3>
@@ -23,6 +26,7 @@
             <h3>Reportes</h3>
             <p>Reportes de objetos perdidos y encontrados</p>
         </a>
+        }
         <a mat-card class="acceso" routerLink="/mis-avisos">
             <mat-icon>notifications_active</mat-icon>
             <h3>Mis Avisos</h3>
@@ -39,7 +43,9 @@
                 <h3>Información</h3>
                 <p>Estadísticas de reportes por categoría y recuperación</p>
             </a>
-                        <a mat-card class="acceso" routerLink="/coincidencias/listar">
+        }
+        @if (lS.esAdmin() || lS.esAdminOStaff()){
+            <a mat-card class="acceso" routerLink="/coincidencias/listar">
                 <mat-icon>compare_arrows</mat-icon>
                 <h3>Coincidencias</h3>
                 <p>Emparejamientos entre reportes perdidos y encontrados</p>

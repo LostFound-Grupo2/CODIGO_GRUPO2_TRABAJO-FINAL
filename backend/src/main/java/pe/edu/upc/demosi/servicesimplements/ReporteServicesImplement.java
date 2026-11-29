@@ -75,4 +75,9 @@ public class ReporteServicesImplement implements IReporteService {
     public void update(Reporte reporte) {
         rR.save(reporte);
     }
+
+    @Override
+    public List<Reporte> listarCorreo(String correo) {
+        return rR.findByUsuariolistarCorreoOrderByFechaReporteDesc(correo);
+    }
 }

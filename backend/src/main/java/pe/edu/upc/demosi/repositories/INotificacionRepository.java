@@ -9,4 +9,7 @@ import java.util.List;
 @Repository
 public interface INotificacionRepository extends JpaRepository<Notificacion, Long> {
     List<Notificacion> findByUsuario_IdUsuario(Long idUsuario);
+    // Lista todas las notificaciones del usuario autenticado (para /mis-avisos)
+    List<Notificacion> findByUsuarioIdUsuarioOrderByFechaCreacionNDesc(Long idUsuario);
+    long countByUsuarioIdUsuarioAndLeidaNotificacionFalse(Long idUsuario);
 }

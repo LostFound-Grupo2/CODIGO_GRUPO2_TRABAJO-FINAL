@@ -1,6 +1,6 @@
 package pe.edu.upc.demosi.servicesimplements;
 import org.springframework.stereotype.Service;
-import pe.edu.upc.demosi.entities.Coincidencia;
+import pe.edu.upc.demosi.entities.Reporte;
 import pe.edu.upc.demosi.entities.Objeto;
 
 import pe.edu.upc.demosi.exceptions.ResourceNotFoundException;
@@ -76,4 +76,8 @@ public class ObjetoServicesImplement implements IObjetoService {
         return oR.findByCategoria_IdCategoria(idCategoria);
     }
 
+    @Override
+    public List<Objeto> listarCorreo(String correo) {
+        return oR.findByUsuariolistarcorreoOrderByIdObjetoDesc(correo);
+    }
 }
