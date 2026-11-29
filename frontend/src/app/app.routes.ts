@@ -16,23 +16,28 @@ import { Uinsertcomponent } from './components/usuariocomponent/uinsertcomponent
 import { Landingcomponent } from './components/landingcomponent/landingcomponent';
 import { Notificacionescomponent } from './components/notificacionescomponent/notificacionescomponent';
 import { Busquedacomponent } from './components/busquedacomponent/busquedacomponent';
+import { Landingcomponent } from './components/landingcomponent/landingcomponent';
 import { authGuard,adminGuard } from './guards/authguard';
 import { Infocomponent } from './components/usuariocomponent/infocomponent/infocomponent';
 import { Coincidenciacomponent } from './components/coincidenciacomponent/coincidenciacomponent';
 import { Clistcomponent } from './components/coincidenciacomponent/clistcomponent/clistcomponent';
 import { Cinsertcomponent } from './components/coincidenciacomponent/cinsertcomponent/cinsertcomponent';
+import { Notificacioncomponent } from './components/notificacioncomponent/notificacioncomponent';
+import { Nlistcomponent } from './components/notificacioncomponent/nlistcomponent/nlistcomponent';
+import { Ninsertcomponent } from './components/notificacioncomponent/ninsertcomponent/ninsertcomponent';
+import {Misavisocomponent} from './components/misavisocomponent/misavisocomponent';
 export const routes: Routes = [
     {
         path: 'login',
         component: Logincomponent
     },
-    {
+     {
         path: '', // Landing pública
         component: Landingcomponent,
         pathMatch: 'full'
     },
     {
-        path: 'inicio', // Panel principal (antes estaba en '')
+        path: 'home',
         component: Homecomponent,
         canActivate: [authGuard]
     },
@@ -43,6 +48,7 @@ export const routes: Routes = [
         children: [
             { path: '', redirectTo: 'listar', pathMatch: 'full' },
             { path: 'listar', component: Catlistcomponent },
+            {path:'insertar',component:Catinsertcomponent}
         ]
     },
     {
@@ -92,8 +98,18 @@ export const routes: Routes = [
         canActivate: [authGuard],
     },
     {
-        path: 'notificaciones', // Avisos de coincidencias >= 80 %
-        component: Notificacionescomponent,
+        path: 'notificaciones',
+        component: Notificacioncomponent,
+        canActivate: [authGuard],
+        children: [
+            { path: '', redirectTo: 'listar', pathMatch: 'full' },
+            { path: 'listar', component: Nlistcomponent },
+            { path: 'insertar', component: Ninsertcomponent },
+        ]
+    },
+     {
+        path: 'mis-avisos',
+        component: Misavisocomponent,
         canActivate: [authGuard],
     },
     {

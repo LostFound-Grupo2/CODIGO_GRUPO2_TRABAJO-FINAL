@@ -63,18 +63,20 @@
                             <mat-error>Elige un objeto</mat-error>
                         }
                     </mat-form-field>
-
-                    <mat-form-field appearance="outline">
-                        <mat-label>Usuario que reporta</mat-label>
-                        <mat-select formControlName="idUsuario">
-                            @for (u of usuarios(); track u.idUsuario) {
-                                <mat-option [value]="u.idUsuario">{{ u.nombre }} {{ u.apellido }}</mat-option>
+                    <!-- CAMBIO: visible únicamente para ROLE_ADMIN -->
+                    @if (lS.esAdmin()) {
+                        <mat-form-field appearance="outline">
+                            <mat-label>Usuario que reporta</mat-label>
+                            <mat-select formControlName="idUsuario">
+                                @for (u of usuarios(); track u.idUsuario) {
+                                    <mat-option [value]="u.idUsuario">{{ u.nombre }} {{ u.apellido }}</mat-option>
+                                }
+                            </mat-select>
+                            @if (form.get('idUsuario')?.hasError('required')) {
+                                <mat-error>Elige un usuario</mat-error>
                             }
-                        </mat-select>
-                        @if (form.get('idUsuario')?.hasError('required')) {
-                            <mat-error>Elige un usuario</mat-error>
-                        }
-                    </mat-form-field>
+                        </mat-form-field>
+                    }
                 </div>
 
                 <div class="form-acciones">

@@ -56,60 +56,6 @@ public class IaServicesImplement implements IIaService {
         this.oS = oS;
     }
 
-    // ================= HUF19: descripción de la foto =================
-
-    @Override
-    public String describirImagen(String fotoBase64) {
-        if (fotoBase64 == null || fotoBase64.isBlank() || token == null || token.isBlank()) {
-            return null; // sin foto o sin token: no se genera descripción
-        }
-        try {
-            // La foto llega como "data:image/jpeg;base64,AAAA..." -> separar tipo y datos
-            String mime = "image/jpeg";
-            String datos = fotoBase64;
-            int coma = fotoBase64.indexOf(',');
-            if (fotoBase64.startsWith("data:") && coma > 0) {
-                mime = fotoBase64.substring(5, fotoBase64.indexOf(';'));
-                datos = fotoBase64.substring(coma + 1);
-            }
-
-            // Gemini generateContent: imagen + instrucción en un solo mensaje
-            ObjectNode body = mapper.createObjectNode();
-            ArrayNode parts = body.putArray("contents").addObject().putArray("parts");
-            ObjectNode inline = parts.addObject().putObject("inline_data");
-            inline.put("mime_type", mime);
-            inline.put("data", datos);
-            parts.addObject().put("text", "Eres el asistente de una oficina de objetos perdidos. "
-                    + "Describe en español, en una sola oración de máximo 25 palabras, el objeto principal "
-                    + "de la foto: qué es, color, marca visible y rasgos distintivos. No describas el fondo. "
-                    + "Responde solo con la oración.");
-
-            HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(baseUrl + "/models/" + modeloVision + ":generateContent"))
-                    .timeout(Duration.ofSeconds(60))
-                    .header("x-goog-api-key", token)
-                    .header("Content-Type", "application/json")
-                    .POST(HttpRequest.BodyPublishers.ofString(mapper.writeValueAsString(body)))
-                    .build();
-
-            HttpResponse<String> resp = http.send(request, HttpResponse.BodyHandlers.ofString());
-            if (resp.statusCode() != 200) {
-                log.warn("Gemini (visión) respondió {}: {}", resp.statusCode(), resp.body());
-                return null;
-            }
-            // Respuesta: candidates[0].content.parts[*].text
-            StringBuilder texto = new StringBuilder();
-            for (JsonNode part : mapper.readTree(resp.body()).path("candidates").path(0).path("content").path("parts")) {
-                texto.append(part.path("text").asText(""));
-            }
-            String r = texto.toString().trim();
-            return r.isEmpty() ? null : r;
-        } catch (Exception e) {
-            log.warn("No se pudo describir la imagen con Gemini: {}", e.getMessage());
-            return null;
-        }
-    }
-
     // ================= HUF17: búsqueda por similitud =================
 
     @Override

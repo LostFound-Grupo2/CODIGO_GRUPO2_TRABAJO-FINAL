@@ -2,6 +2,7 @@ package pe.edu.upc.demosi.servicesimplements;
 
 import org.springframework.stereotype.Service;
 import pe.edu.upc.demosi.entities.Coincidencia;
+import pe.edu.upc.demosi.entities.Objeto;
 import pe.edu.upc.demosi.entities.Reporte;
 import pe.edu.upc.demosi.exceptions.ResourceNotFoundException;
 import pe.edu.upc.demosi.repositories.IReporteRepository;
@@ -74,5 +75,10 @@ public class ReporteServicesImplement implements IReporteService {
     @Override
     public void update(Reporte reporte) {
         rR.save(reporte);
+    }
+
+    @Override
+    public List<Objeto> listarObjetosPorUsuario(Long idUsuario) {
+        return rR.findObjetosByUsuarioId(idUsuario);
     }
 }

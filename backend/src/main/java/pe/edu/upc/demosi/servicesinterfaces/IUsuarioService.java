@@ -14,4 +14,6 @@ public interface IUsuarioService {
     List<UsuarioDTCList> listarActivosConRol();
     void delete(long id);
     void update(Usuario usuario);
+    // Cambia "Correo" por "CorreoUsuario" si el atributo en Usuario.java se llama correoUsuario
+    Optional<Usuario> buscarPorCorreo(String correo);
 }
