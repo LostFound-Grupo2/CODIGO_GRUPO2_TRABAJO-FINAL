@@ -1,7 +1,9 @@
 <div class="page">
     <div class="page-header">
         <h2><mat-icon>inventory_2</mat-icon> Lista de Objetos</h2>
+        @if (lS.esAdmin()||lS.esAdminOStaff()){
         <a matButton="filled" routerLink="/objetos/insertar"><mat-icon>add</mat-icon> Registrar objeto</a>
+        }
     </div>
 
     <div class="tabla-wrap">

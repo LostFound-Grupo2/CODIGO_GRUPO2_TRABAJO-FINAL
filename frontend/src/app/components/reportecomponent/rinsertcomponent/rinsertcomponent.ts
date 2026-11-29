@@ -40,14 +40,14 @@ export class Rinsertcomponent implements OnInit {
   tipos = ['PERDIDO', 'ENCONTRADO']
 
   constructor(private fb: FormBuilder, private rS: Reporteservice, private oS: Objetoservice,
-    private eS: Estadoreporteservice, private uS: Usuarioservice, private lS: Loginservice,
+    private eS: Estadoreporteservice, private uS: Usuarioservice, public lS: Loginservice,
     private router: Router, private snack: MatSnackBar, private nS: Notificacionservice) {
     this.form = this.fb.group({
       tipoReporte: ['PERDIDO', Validators.required],
       fechaeventoR: [new Date(), Validators.required],
       horaEventoR: ['', Validators.required],
       idObjeto: [null, Validators.required],
-      idUsuario: [null, Validators.required],
+      idUsuario: [null],
       idEstadoReporte: [null, Validators.required],
     })
   }
@@ -55,11 +55,15 @@ export class Rinsertcomponent implements OnInit {
   ngOnInit(): void {
     this.oS.getObjetos().subscribe(data => this.objetos.set(data.filter(o => o.activoObjeto)))
     this.eS.getEstados().subscribe(data => this.estados.set(data))
+    this.form.get('idUsuario')?.setValidators(Validators.required)
+    this.form.get('idUsuario')?.updateValueAndValidity()
+    // <-- CAMBIO 4: exigir y cargar usuarios únicamente si es ADMIN
     if (this.lS.esAdmin()) {
-      this.uS.getUsuarios().subscribe(data => this.usuarios.set(data.filter(u => u.activo)))
+      this.form.get('idUsuario')?.setValidators(Validators.required);
+      this.form.get('idUsuario')?.updateValueAndValidity();
+      this.uS.getUsuarios().subscribe(data => this.usuarios.set(data.filter(u => u.activo)));
     }
   }
-
   registrar() {
     if (this.form.invalid) {
       this.form.markAllAsTouched()
@@ -75,10 +79,14 @@ export class Rinsertcomponent implements OnInit {
       fechaCreacion: ahora,                            // LocalDateTime
       fechaActualizacionR: ahora,
       idObjeto: v.idObjeto,
-      idUsuario: v.idUsuario,
+      idUsuario: this.lS.esAdmin() ? v.idUsuario : null, // <-- CAMBIO 6: envía null si no es admin
       idEstadoReporte: v.idEstadoReporte,
     }
     this.guardando.set(true)
+
+    // <-- CAMBIO 7: usa /registrar-id-usuario cuando no es Admin
+    const peticion$ = this.lS.esAdmin() ? this.rS.insert(r) : this.rS.insertPorusuario(r);
+
     this.rS.insert(r).subscribe({
       next: () => {
         // Notificaciones: el backend ya comparó este reporte con los del tipo contrario
@@ -95,6 +103,7 @@ export class Rinsertcomponent implements OnInit {
       },
     })
   }
+  
 
   // Date -> "2026-11-05" usando la hora local (no UTC)
   private soloFecha(d: Date): string {

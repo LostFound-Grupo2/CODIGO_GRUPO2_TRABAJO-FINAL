@@ -3,8 +3,9 @@ package pe.edu.upc.demosi.dtos;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+import java.time.LocalDateTime;
+
 public class ReporteInsertDTO {
-    @NotNull(message = "El id de usuario es obligatorio")
     private Long idUsuario;
 
     @NotNull(message = "El id de objeto es obligatorio")

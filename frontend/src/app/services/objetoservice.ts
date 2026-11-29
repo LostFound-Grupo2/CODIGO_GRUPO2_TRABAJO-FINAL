@@ -35,4 +35,7 @@ export class Objetoservice {
   buscarSimilares(texto: string, top: number = 8): Observable<ObjetoSimilarDTO[]> {
     return this.http.post<ObjetoSimilarDTO[]>(`${this.apiURL}/buscar-similares`, { texto, top })
   }
+  listPorusuario(): Observable<ObjetoDTO[]> {
+  return this.http.get<ObjetoDTO[]>(`${this.apiURL}/Listar-id-usuario`)
+  }
 }

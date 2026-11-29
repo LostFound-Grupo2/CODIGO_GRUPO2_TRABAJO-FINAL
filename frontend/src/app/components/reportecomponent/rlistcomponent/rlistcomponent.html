@@ -40,8 +40,11 @@
             <ng-container matColumnDef="c5">
                 <th mat-header-cell *matHeaderCellDef> Usuario </th>
                 <td mat-cell *matCellDef="let element">
-                    {{usuarios().get(element.idUsuario) ?? ('#' + element.idUsuario)}}
-                </td>
+                    @if (lS.esAdmin()||lS.esAdminOStaff()) {
+                        {{ usuarios().get(element.idUsuario) ?? ('Usuario #' + element.idUsuario) }}
+                    } @else {
+                        Mi reporte
+                    }
             </ng-container>
 
             <ng-container matColumnDef="c6">

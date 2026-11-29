@@ -66,4 +66,7 @@ export class Notificacionservice {
     if (this.timer || typeof window === 'undefined') return
     this.timer = setInterval(() => this.refrescar(), 30000)
   }
+  misAvisos(): Observable<NotificacionDetalleDTO[]> {
+  return this.http.get<NotificacionDetalleDTO[]>(`${this.apiURL}/mis-avisos`);
+}
 }

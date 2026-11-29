@@ -41,4 +41,10 @@ export class Reporteservice {
   getTotalByCategory(): Observable<TotalDTO[]> {
     return this.http.get<TotalDTO[]>(`${this.apiURL}/total-category`);
   }
+  listPorusuario():Observable<ReporteDTO[]>{
+     return this.http.get<ReporteDTO[]>(`${this.apiURL}/listar-id-usuario`);
+  }
+  insertPorusuario(reporte: any): Observable<ReporteDTO> {
+  return this.http.post<ReporteDTO>(`${this.apiURL}/registrar-id-usuario`, reporte);
+}
 }

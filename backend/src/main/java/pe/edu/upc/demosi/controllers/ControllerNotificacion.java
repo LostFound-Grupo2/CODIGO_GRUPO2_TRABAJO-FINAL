@@ -2,6 +2,7 @@ package pe.edu.upc.demosi.controllers;
 import jakarta.validation.Valid;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import pe.edu.upc.demosi.dtos.NotificacionDTCinsert;
@@ -44,7 +45,29 @@ public class ControllerNotificacion {
         this.cS = cS;
         this.modelMapper = modelMapper;
     }
+    private Usuario obtenerUsuarioAutenticado(Authentication authentication) {
+        String correo = authentication.getName();
+        return uS.buscarPorCorreo(correo)
+                .orElseThrow(() -> new ResourceNotFoundException("No existe el usuario: " + correo));
+    }
+    private boolean esPersonalOperativo(Authentication authentication) {
+        return authentication.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN")
+                        || a.getAuthority().equals("ROLE_STAFF")
+                        || a.getAuthority().equals("ROLE_SEGURIDAD"));
+    }
 
+    @GetMapping("/mis-avisos")
+    public ResponseEntity<List<NotificacionDTCList>> misAvisos(Authentication authentication) {
+        Long idUsuario = obtenerUsuarioAutenticado(authentication).getIdUsuario();
+
+        List<NotificacionDTCList> lista = nS.listarPorIdUsuario(idUsuario)
+                .stream()
+                .map(n -> modelMapper.map(n, NotificacionDTCList.class))
+                .toList();
+
+        return ResponseEntity.ok(lista);
+    }
     // 1. MÉTODO PARA LISTAR
     @GetMapping
     public ResponseEntity<List<NotificacionDTCList>> listar() {

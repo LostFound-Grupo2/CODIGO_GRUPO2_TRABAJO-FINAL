@@ -3,8 +3,11 @@ package pe.edu.upc.demosi.controllers;
 import jakarta.validation.Valid;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import pe.edu.upc.demosi.entities.Reporte;
+import pe.edu.upc.demosi.entities.Usuario;
 import pe.edu.upc.demosi.exceptions.ResourceNotFoundException;
 import pe.edu.upc.demosi.dtos.ObjetoDTCinsert;
 import pe.edu.upc.demosi.dtos.ObjetoDTCList;
@@ -14,10 +17,7 @@ import pe.edu.upc.demosi.dtos.BusquedaTextoDTO;
 import pe.edu.upc.demosi.dtos.ObjetoCategoriaDTCList;
 import pe.edu.upc.demosi.entities.Categoria;
 import pe.edu.upc.demosi.entities.Objeto;
-import pe.edu.upc.demosi.servicesinterfaces.ICoincidenciaAutomaticaService;
-import pe.edu.upc.demosi.servicesinterfaces.ICategoriaService;
-import pe.edu.upc.demosi.servicesinterfaces.IIaService;
-import pe.edu.upc.demosi.servicesinterfaces.IObjetoService;
+import pe.edu.upc.demosi.servicesinterfaces.*;
 
 import java.net.URI;
 import java.util.List;
@@ -29,19 +29,33 @@ public class ControllerObjeto {
     private final IObjetoService oS;
     private final ICategoriaService cS;
     private final ModelMapper modelMapper;
-    private final IIaService iaS; // HUF17 / HUF19
+    private final IIaService iaS;// HUF17 / HUF19
+    private final IUsuarioService uS; // Para resolver idUsuario desde el JWT
+    private final IReporteService rS; // Para obtener objetos por idUsuario vía Reporte
     private final ICoincidenciaAutomaticaService caS; // Notificaciones automáticas
 
     public ControllerObjeto(IObjetoService oS, ModelMapper modelMapper,ICategoriaService cS, IIaService iaS,
-                            ICoincidenciaAutomaticaService caS) {
+                            ICoincidenciaAutomaticaService caS,IUsuarioService uS,IReporteService rS) {
         this.caS = caS;
         this.oS = oS;
         this.cS=cS;
+        this.uS=uS;
+        this.rS = rS;
         this.modelMapper = modelMapper;
         this.iaS = iaS;
 
     }
+    private Usuario obtenerUsuarioAutenticado(Authentication authentication) {
+        String correo = authentication.getName();
+        return uS.buscarPorCorreo(correo)
+                .orElseThrow(() -> new ResourceNotFoundException("No existe el usuario: " + correo));
+    }
 
+    private boolean esPersonalOperativo(Authentication authentication) {
+        return authentication.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN")
+                        || a.getAuthority().equals("ROLE_STAFF"));
+    }
     @GetMapping
     public ResponseEntity<List<ObjetoDTCList>> listar() {
 
@@ -83,9 +97,6 @@ public class ControllerObjeto {
         Objeto objeto = modelMapper.map(dto, Objeto.class);
         objeto.setCategoria(categoria);
 
-        // HUF19: si viene foto, la IA genera su descripción
-        objeto.setDescripcionIaObjeto(iaS.describirImagen(dto.getFotoObjeto()));
-
         // 3. Guardamos en la base de datos
         oS.insert(objeto);
 
@@ -111,7 +122,10 @@ public class ControllerObjeto {
                 .orElseThrow(() ->
                         new ResourceNotFoundException("No existe el objeto con el id: " + id));
         objeto.setFotoObjeto(dto.getFotoObjeto());
-        objeto.setDescripcionIaObjeto(iaS.describirImagen(dto.getFotoObjeto()));
+        String foto = dto.getFotoObjeto();
+        boolean sinFoto = foto == null || foto.isBlank();
+
+        objeto.setFotoObjeto(sinFoto ? "" : foto);
         oS.insert(objeto); // save() actualiza porque ya tiene id
         // La nueva descripción IA puede generar coincidencias nuevas
         try {
@@ -189,5 +203,22 @@ public class ControllerObjeto {
         responseDTO.setIdCategoria(categoria.get().getIdCategoria());
 
         return ResponseEntity.ok(responseDTO);
+    }
+    @GetMapping("/Listar-id-usuario")
+    public ResponseEntity<List<ObjetoDTCList>> listar(Authentication authentication) {
+        List<Objeto> objetos;
+
+        if (esPersonalOperativo(authentication)) {
+            objetos = oS.list();
+        } else {
+            Long idUsuario = obtenerUsuarioAutenticado(authentication).getIdUsuario();
+            objetos = rS.listarObjetosPorUsuario(idUsuario);
+        }
+
+        List<ObjetoDTCList> lista = objetos.stream()
+                .map(objeto -> modelMapper.map(objeto, ObjetoDTCList.class))
+                .toList();
+
+        return ResponseEntity.ok(lista);
     }
 }

@@ -49,4 +49,14 @@ public class NotificacionServicesImplement implements INotificacionService {
     public List<Notificacion> listarPorUsuario(long idUsuario) {
         return nR.findByUsuario_IdUsuario(idUsuario);
     }
+
+    @Override
+    public List<Notificacion> listarPorIdUsuario(Long idUsuario) {
+        return nR.findByUsuarioIdUsuarioOrderByFechaCreacionNDesc(idUsuario);
+    }
+
+    @Override
+    public long contarNoLeidasPorIdUsuario(Long idUsuario) {
+        return nR.countByUsuarioIdUsuarioAndLeidaNotificacionFalse(idUsuario);
+    }
 }

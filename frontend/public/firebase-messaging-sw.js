@@ -13,7 +13,7 @@ self.addEventListener('push', (event) => {
       body: cuerpo,
       icon: '/favicon.ico',
       tag: 'lf-' + (data.idNotificacion || Date.now()),
-      data: { url: data.url || '/notificaciones' },
+      data: { url: data.url || '/mis-avisos' },
     });
     // Avisa a las pestañas abiertas para que actualicen la campanita
     const pestañas = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
@@ -24,7 +24,7 @@ self.addEventListener('push', (event) => {
 // Al hacer clic en la notificación se abre (o enfoca) la página de notificaciones
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const url = (event.notification.data && event.notification.data.url) || '/notificaciones';
+  const url = (event.notification.data && event.notification.data.url) || '/mis-avisos';
   event.waitUntil((async () => {
     const pestañas = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const c of pestañas) {

@@ -12,4 +12,7 @@ public interface INotificacionService {
     void delete(long id);
     void update(Notificacion notificacion);
     List<Notificacion> listarPorUsuario(long idUsuario);
+    // Nuevos métodos personales para el usuario autenticado
+    List<Notificacion> listarPorIdUsuario(Long idUsuario);
+    long contarNoLeidasPorIdUsuario(Long idUsuario);
 }
