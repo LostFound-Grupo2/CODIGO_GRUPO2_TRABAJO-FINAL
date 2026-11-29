@@ -1,0 +1,32 @@
+.chart-card {
+  padding: 16px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #475467;
+}
+
+.resumen .alta {
+  color: #05603a;
+}
+
+.chart-box {
+  position: relative;
+  width: 100%;
+  height: 320px;
+}
+
+.mensaje-estado {
+  margin: 0;
+  padding: 28px 16px;
+  text-align: center;
+  color: #475467;
+}

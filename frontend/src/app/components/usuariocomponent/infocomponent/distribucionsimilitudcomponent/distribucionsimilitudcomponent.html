@@ -1,0 +1,17 @@
+<div class="chart-card">
+  @if (cargando) {
+    <p class="mensaje-estado" role="status">Cargando distribución de similitud...</p>
+  } @else if (mensajeError) {
+    <p class="mensaje-estado" role="status">{{ mensajeError }}</p>
+  } @else if (sinDatos) {
+    <p class="mensaje-estado" role="status">Todavía no hay coincidencias registradas.</p>
+  } @else {
+    <div class="resumen">
+      <span><strong>{{ total }}</strong> coincidencias en total</span>
+      <span class="alta"><strong>{{ altas() }}</strong> con 80 % o más (se notificaron)</span>
+    </div>
+    <div class="chart-box">
+      <canvas baseChart [data]="chartData" [options]="chartOptions" [type]="chartType"></canvas>
+    </div>
+  }
+</div>

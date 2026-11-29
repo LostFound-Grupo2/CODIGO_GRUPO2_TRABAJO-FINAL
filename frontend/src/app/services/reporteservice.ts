@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { EvolucionReporteDTO } from '../models/EvolucionReporteDTO';
 import { ReporteDTO } from '../models/ReporteDTO';
 import { TotalDTO } from './TotalDTO';
 
@@ -47,4 +48,10 @@ export class Reporteservice {
   insertPorusuario(reporte: any): Observable<ReporteDTO> {
   return this.http.post<ReporteDTO>(`${this.apiURL}/registrar-id-usuario`, reporte);
 }
+
+  // HUF24: evolución temporal de reportes (agrupacion: 'DIA' o 'MES')
+  obtenerEvolucion(agrupacion: 'DIA' | 'MES' = 'DIA'): Observable<EvolucionReporteDTO[]> {
+    const params = new HttpParams().set('agrupacion', agrupacion);
+    return this.http.get<EvolucionReporteDTO[]>(`${this.apiURL}/evolucion`, { params });
+  }
 }

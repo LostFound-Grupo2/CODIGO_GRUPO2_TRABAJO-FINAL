@@ -17,4 +17,15 @@ public interface ICoincidenciaRepository extends JpaRepository<Coincidencia, Lon
             "GROUP BY ec.idEstadoCoincidencia, ec.nombreEC " +
             "ORDER BY ec.nombreEC ASC")
     List<SumaSimilitudEstadoDTO> obtenerSumaSimilitudPorEstado();
+    // HUF25: distribución de coincidencias por rango de similitud (SQL nativo)
+    @Query(value = "SELECT CASE " +
+            "WHEN c.porcentaje_similitud_coincidencia >= 80 THEN '80-100 %' " +
+            "WHEN c.porcentaje_similitud_coincidencia >= 60 THEN '60-79 %' " +
+            "WHEN c.porcentaje_similitud_coincidencia >= 40 THEN '40-59 %' " +
+            "WHEN c.porcentaje_similitud_coincidencia >= 20 THEN '20-39 %' " +
+            "ELSE '0-19 %' END AS rango, " +
+            "COUNT(c.id_coincidencia) AS cantidad " +
+            "FROM coincidencia c " +
+            "GROUP BY rango", nativeQuery = true)
+    List<Object[]> distribucionSimilitud();
 }

@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { DistribucionSimilitudDTO } from '../models/DistribucionSimilitudDTO';
 import { CoincidenciaDTO, CoincidenciaInsertDTO } from '../models/CoincidenciaDTO';
 import { SumaSimilitudEstadoDTO } from '../models/SumaSimilitudEstadoDTO';
 
@@ -35,5 +36,10 @@ export class Coincidenciaservice {
 
   obtenerSumaSimilitudPorEstado(): Observable<SumaSimilitudEstadoDTO[]> {
     return this.http.get<SumaSimilitudEstadoDTO[]>(`${this.apiURL}/suma-similitud-estado`);
+  }
+
+  // HUF25: cantidad de coincidencias por rango de similitud
+  obtenerDistribucionSimilitud(): Observable<DistribucionSimilitudDTO[]> {
+    return this.http.get<DistribucionSimilitudDTO[]>(`${this.apiURL}/distribucion-similitud`);
   }
 }

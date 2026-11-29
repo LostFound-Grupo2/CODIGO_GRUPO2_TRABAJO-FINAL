@@ -1,5 +1,6 @@
 package pe.edu.upc.demosi.servicesinterfaces;
 
+import pe.edu.upc.demosi.dtos.DistribucionSimilitudDTO;
 import pe.edu.upc.demosi.dtos.SumaSimilitudEstadoDTO;
 import pe.edu.upc.demosi.dtos.TotalDTO;
 import pe.edu.upc.demosi.entities.Coincidencia;
@@ -14,4 +15,6 @@ public interface ICoincidenciaService {
     void delete(long id);
     void update(Coincidencia coincidencia);
     List<SumaSimilitudEstadoDTO> obtenerSumaSimilitudPorEstado();
+    // HUF25: cantidad de coincidencias por rango de similitud
+    List<DistribucionSimilitudDTO> distribucionSimilitud();
 }

@@ -1,5 +1,6 @@
 package pe.edu.upc.demosi.servicesimplements;
 
+import pe.edu.upc.demosi.dtos.EvolucionReporteDTO;
 import org.springframework.stereotype.Service;
 import pe.edu.upc.demosi.entities.Coincidencia;
 import pe.edu.upc.demosi.entities.Objeto;
@@ -80,5 +81,24 @@ public class ReporteServicesImplement implements IReporteService {
     @Override
     public List<Objeto> listarObjetosPorUsuario(Long idUsuario) {
         return rR.findObjetosByUsuarioId(idUsuario);
+    }
+
+    // HUF24: evolución temporal de reportes (por día o por mes)
+    @Override
+    public List<EvolucionReporteDTO> evolucionReportes(String agrupacion) {
+        List<Object[]> lista = "MES".equalsIgnoreCase(agrupacion)
+                ? rR.evolucionReportesPorMes()
+                : rR.evolucionReportesPorDia();
+        List<EvolucionReporteDTO> listaDTO = new ArrayList<>();
+
+        for (Object[] columna : lista) {
+            EvolucionReporteDTO dto = new EvolucionReporteDTO();
+            dto.setPeriodo(columna[0].toString());
+            dto.setPerdidos(Integer.parseInt(columna[1].toString()));
+            dto.setEncontrados(Integer.parseInt(columna[2].toString()));
+            dto.setTotal(Integer.parseInt(columna[3].toString()));
+            listaDTO.add(dto);
+        }
+        return listaDTO;
     }
 }

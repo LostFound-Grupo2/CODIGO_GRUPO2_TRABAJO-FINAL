@@ -1,0 +1,21 @@
+<div class="chart-card">
+  <div class="cabecera">
+    <span class="titulo">Evolución temporal de reportes</span>
+    <div class="selector" role="group" aria-label="Agrupar por">
+      <button type="button" [class.activo]="agrupacion === 'DIA'" (click)="cambiarAgrupacion('DIA')">Por día</button>
+      <button type="button" [class.activo]="agrupacion === 'MES'" (click)="cambiarAgrupacion('MES')">Por mes</button>
+    </div>
+  </div>
+
+  @if (cargando) {
+    <p class="mensaje-estado" role="status">Cargando evolución de reportes...</p>
+  } @else if (mensajeError) {
+    <p class="mensaje-estado" role="status">{{ mensajeError }}</p>
+  } @else if (sinDatos) {
+    <p class="mensaje-estado" role="status">Todavía no hay reportes activos para mostrar su evolución.</p>
+  } @else {
+    <div class="chart-box">
+      <canvas baseChart [data]="chartData" [options]="chartOptions" [type]="chartType"></canvas>
+    </div>
+  }
+</div>
