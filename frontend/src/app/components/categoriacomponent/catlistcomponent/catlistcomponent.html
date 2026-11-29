@@ -30,8 +30,15 @@
       <ng-container matColumnDef="c5">
         <th mat-header-cell *matHeaderCellDef> Acciones </th>
         <td mat-cell *matCellDef="let element">
+          @if (lS.esAdmin()) {
+            <a matIconButton [routerLink]="['/categorias/editar', element.idCategoria]"
+              aria-label="Editar categoría">
+              <mat-icon>edit</mat-icon>
+            </a>
+          }
           @if (lS.esAdminOStaff()) {
-            <button matIconButton class="btn-eliminar" (click)="eliminarCategoria(element)" aria-label="Eliminar categoría">
+            <button matIconButton class="btn-eliminar" (click)="eliminarCategoria(element)"
+              aria-label="Eliminar categoría">
               <mat-icon>delete</mat-icon>
             </button>
           }
