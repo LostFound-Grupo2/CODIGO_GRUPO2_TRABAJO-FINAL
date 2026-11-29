@@ -9,7 +9,7 @@
                 <mat-icon>{{ soloNoLeidas() ? 'filter_alt_off' : 'filter_alt' }}</mat-icon>
                 {{ soloNoLeidas() ? 'Ver todas' : 'Solo no leídas' }}
             </button>
-            @if (lS.esAdminOStaff()) {
+            @if (lS.esAdmin()) {
                 <a matButton="filled" routerLink="/notificaciones/insertar">
                     <mat-icon>add</mat-icon> Registrar notificación
                 </a>

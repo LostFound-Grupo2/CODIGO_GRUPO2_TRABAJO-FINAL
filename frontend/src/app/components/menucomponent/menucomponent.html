@@ -44,14 +44,16 @@
         <button matButton [matMenuTriggerFor]="menuCoincidencia">Coincidencias</button>
         <mat-menu #menuCoincidencia="matMenu">
             <button mat-menu-item routerLink="/coincidencias/listar"><mat-icon>list</mat-icon>Listar</button>
-            <button mat-menu-item routerLink="/coincidencias/insertar"><mat-icon>add</mat-icon>Registrar</button>
+            @if (lS.esAdmin()){
+                <button mat-menu-item routerLink="/coincidencias/insertar"><mat-icon>add</mat-icon>Registrar</button>
+            }
         </mat-menu>
     }
     @if (lS.esAdmin()|| lS.esAdminOStaff() || lS.esUsuario()){
     <button matButton [matMenuTriggerFor]="menuNotificacion">Notificaciones</button>
     <mat-menu #menuNotificacion="matMenu">
         <button mat-menu-item routerLink="/notificaciones/listar"><mat-icon>list</mat-icon>Listar</button>
-        @if (lS.esAdminOStaff()|| lS.esAdminOStaff()) {
+        @if (lS.esAdmin()) {
             <button mat-menu-item routerLink="/notificaciones/insertar"><mat-icon>add</mat-icon>Registrar</button>
         }
     </mat-menu>

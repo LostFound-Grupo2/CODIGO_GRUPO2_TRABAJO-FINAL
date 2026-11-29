@@ -9,6 +9,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { Fotodialogcomponent } from '../../fotodialogcomponent/fotodialogcomponent';
 import { ObjetoDTO } from '../../../models/ObjetoDTO';
 import { Objetoservice } from '../../../services/objetoservice';
+import { Loginservice } from '../../../services/loginservice';
 
 @Component({
   selector: 'app-olistcomponent',
@@ -21,7 +22,7 @@ export class Olistcomponent implements OnInit {
   displayedColumns: string[] = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8']
   dataSource: MatTableDataSource<ObjetoDTO> = new MatTableDataSource<ObjetoDTO>()
 
-  constructor(private oS: Objetoservice, private snack: MatSnackBar, private dialog: MatDialog) {}
+  constructor(private oS: Objetoservice, private snack: MatSnackBar, private dialog: MatDialog,public lS: Loginservice) {}
 
   ngOnInit(): void {
     this.obtenerObjetos()

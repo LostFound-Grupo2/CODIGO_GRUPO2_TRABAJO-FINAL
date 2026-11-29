@@ -15,7 +15,7 @@
             <p>Tipos de objetos: electrónicos, documentos, ropa...</p>
         </a>
         }
-        @if (lS.esAdminOStaff()&& lS.esUsuario()){
+        @if (lS.esAdmin()||lS.esAdminOStaff()||lS.esUsuario()){
         <a mat-card class="acceso" routerLink="/objetos/listar">
             <mat-icon>inventory_2</mat-icon>
             <h3>Objetos</h3>
@@ -44,7 +44,7 @@
                 <p>Estadísticas de reportes por categoría y recuperación</p>
             </a>
         }
-        @if (lS.esAdmin() || lS.esAdminOStaff()){
+        @if (lS.esAdmin()||lS.esAdminOStaff()){
             <a mat-card class="acceso" routerLink="/coincidencias/listar">
                 <mat-icon>compare_arrows</mat-icon>
                 <h3>Coincidencias</h3>
