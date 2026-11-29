@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import pe.edu.upc.demosi.dtos.CoincidenciaDTCList;
 import pe.edu.upc.demosi.dtos.CoincidenciaDTCinsert;
+import pe.edu.upc.demosi.dtos.SumaSimilitudEstadoDTO;
 import pe.edu.upc.demosi.entities.Coincidencia;
 import pe.edu.upc.demosi.entities.EstadoCoincidencia;
 import pe.edu.upc.demosi.exceptions.ResourceNotFoundException;
@@ -121,5 +122,9 @@ public class ControllerCoincidencia {
                 coincidencia, CoincidenciaDTCList.class
         );
         return ResponseEntity.ok(responseDTO);
+    }
+    @GetMapping("/suma-similitud-estado")
+    public ResponseEntity<List<SumaSimilitudEstadoDTO>> obtenerSumaSimilitudPorEstado() {
+        return ResponseEntity.ok(cR.obtenerSumaSimilitudPorEstado());
     }
 }
