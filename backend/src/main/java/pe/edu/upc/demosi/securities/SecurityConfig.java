@@ -1,5 +1,6 @@
 package pe.edu.upc.demosi.securities;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -27,6 +28,10 @@ public class SecurityConfig {
 
     private final UserDetailsService userDetailsService;
 
+    // Origenes permitidos para CORS, separados por coma (en Render: variable CORS_ORIGINS)
+    @Value("${app.cors.origenes:http://localhost:4200}")
+    private String origenesPermitidos;
+
     public SecurityConfig(UserDetailsService userDetailsService) {
         this.userDetailsService = userDetailsService;
     }
@@ -51,11 +56,11 @@ public class SecurityConfig {
         return configuration.getAuthenticationManager();
     }
 
-    // Configuración CORS: permite que el frontend Angular (localhost:4200) llame a la API
+    // Configuración CORS: permite que el frontend Angular (localhost:4200 y Netlify) llame a la API
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("http://localhost:4200"));
+        configuration.setAllowedOriginPatterns(List.of(origenesPermitidos.split("\\s*,\\s*")));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));
         configuration.setExposedHeaders(List.of("Authorization"));
