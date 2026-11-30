@@ -1,6 +1,6 @@
 export const environment = {
     production: true,
-    base: 'http://localhost:8080',
+    base: 'https://lostfound-backend-oqd8.onrender.com',
     seguridad: true,
 
     firebase: {
