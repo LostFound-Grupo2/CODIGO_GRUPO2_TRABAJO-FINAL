@@ -1,3 +1,3 @@
 [build]
-  command = "npm run build"
+  command = "npm run build && cp dist/lostfound-front/browser/index.csr.html dist/lostfound-front/browser/index.html"
   publish = "dist/lostfound-front/browser"
